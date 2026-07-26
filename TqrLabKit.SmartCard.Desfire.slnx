@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TqrLabKit.SmartCard.Desfire.Runner/TqrLabKit.SmartCard.Desfire.Runner.csproj" />
+  <Project Path="TqrLabKit.SmartCard.Desfire.Test/TqrLabKit.SmartCard.Desfire.Test.csproj" />
+  <Project Path="TqrLabKit.SmartCard.Desfire/TqrLabKit.SmartCard.Desfire.csproj" />
+</Solution>

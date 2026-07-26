@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>TqrLabKit.SmartCard.Desfire</PackageId>
+        <PackageVersion>0.1.0-beta1</PackageVersion>
+        <Authors>Taqyrrahman</Authors>
+        <Description>A .NET library for working with DESFire smart cards using PC/SC compatible readers. Tested with MIFARE DESFire EV3.</Description>
+        <Copyright>Copyright (c) 2026 Taqyrrahman</Copyright>
+        <PackageProjectUrl>https://github.com/taqyrrahman/TqrLabKit.SmartCard.Desfire</PackageProjectUrl>
+        <PackageIcon>icon.png</PackageIcon>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <RepositoryUrl>https://github.com/taqyrrahman/TqrLabKit.SmartCard.Desfire</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <PackageTags>MIFARE;DESFire;NFC;SmartCard;PCSC</PackageTags>
+        <PackageReleaseNotes>Initial beta release.</PackageReleaseNotes>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <AssemblyName>TqrLabKit.SmartCard.Desfire</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BouncyCastle.Cryptography" Version="2.6.2"/>
+        <PackageReference Include="PCSC.Iso7816" Version="7.0.1"/>
+        <PackageReference Include="System.Data.HashFunction.CRC" Version="2.0.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="../icon.png" Pack="true" PackagePath="/"/>
+        <None Include="../README.md" Pack="true" PackagePath="/"/>
+        <None Include="../LICENSE" Pack="true" PackagePath="/"/>
+    </ItemGroup>
+</Project>
