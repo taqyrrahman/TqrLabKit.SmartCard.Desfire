@@ -8,6 +8,20 @@ namespace TqrLabKit.SmartCard.Desfire.Commands
 {
     public partial class DfCommands
     {
+        /// <summary>
+        /// Changes the master key of the currently selected application or card.
+        /// This operation requires prior authentication with the current key to obtain a session key.
+        /// The new key will have the same index and will replace the old key.
+        /// </summary>
+        /// <param name="authType">The authentication type (<see cref="DfAuthType"/>) that was used to obtain the session key (Native, ISO, or AES).</param>
+        /// <param name="sessionKey">The session key obtained from a successful authentication operation. 
+        /// This key is used to encrypt the new key before transmission.</param>
+        /// <param name="newKey">The new key bytes (must be 16 bytes for DES/2K3DES/AES or 24 bytes for 3K3DES).</param>
+        /// <param name="newKeyVersion">Optional new key version number (0-254). If not specified, the key version is not changed. 
+        /// Only applicable for AES keys; DES/3DES keys do not use versioning.</param>
+        /// <returns>A <see cref="Response"/> containing the operation status (SW1, SW2).</returns>
+        /// <exception cref="ArgumentException">Thrown when the new key length is not 16 or 24 bytes, 
+        /// or when a key version is specified but the new key is not 16 bytes (AES only).</exception>
         public Response ChangeMasterKey(DfAuthType authType, byte[] sessionKey, byte[] newKey,
             byte? newKeyVersion = null)
         {
