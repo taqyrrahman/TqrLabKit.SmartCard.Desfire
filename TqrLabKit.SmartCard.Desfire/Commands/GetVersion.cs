@@ -1,14 +1,15 @@
 ﻿using System;
+using System.Collections.Generic;
 using TqrLabKit.SmartCard.Desfire.Extensions;
 
 namespace TqrLabKit.SmartCard.Desfire.Commands
 {
-
     public partial class DfCommands
     {
-        public byte[] GetVersion()
+        public List<byte[]> GetVersion()
         {
-            return IsoReader.DfTransmitChunks(DfConstants.Cmd.GetVersion, Array.Empty<byte>());
+            var listData = IsoReader.DfTransmitChunks(DfConstants.Cmd.GetVersion, Array.Empty<byte>());
+            return listData;
         }
     }
 }

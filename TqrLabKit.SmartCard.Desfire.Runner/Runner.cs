@@ -22,9 +22,13 @@ public static class Runner
 
         var isoReader = new IsoReader(context, readers[0], SCardShareMode.Exclusive, SCardProtocol.Any);
         var dfCommands = new DfCommands(isoReader);
+        dfCommands.IsoReader.Disconnect(SCardReaderDisposition.Reset);
+        dfCommands.IsoReader.Dispose();
+        dfCommands = new DfCommands();
 
         var getVersionResult = dfCommands.GetVersion();
-        Console.WriteLine($"Get Version Result: {BitConverter.ToString(getVersionResult)}");
+        Console.WriteLine(
+            $"Get Version Result: {BitConverter.ToString(getVersionResult.SelectMany(x => x).ToArray())}");
 
         var selectAppResult = dfCommands.SelectApplication([0, 0, 0]);
         Console.WriteLine(BitConverter.ToString([selectAppResult.SW1, selectAppResult.SW2]));
@@ -76,6 +80,16 @@ public static class Runner
         ChangeKeyToAes(dfCommands, sessionKey, authType);
 
         TriggerError(dfCommands);
+
+        dfCommands.AuthenticateAes(0, new byte[16]);
+        dfCommands.CreateApplication(new byte[] { 0x00, 0x00, 0x01 }, new byte[] { 0x0F, 0x81 });
+        dfCommands.GetApplicationIds();
+        dfCommands.DeleteApplication(new byte[] { 0x00, 0x00, 0x01 });
+        dfCommands.GetApplicationIds();
+
+        dfCommands.GetStorageSizeLeft();
+        
+        dfCommands.SendCustomCommand(0x60, new byte[] {  });
     }
 
     private static void ChangeKeyToAes(DfCommands dfCommands, byte[] sessionKey, DfAuthType authType)

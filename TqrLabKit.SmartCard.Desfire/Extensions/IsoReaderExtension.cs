@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using PCSC.Iso7816;
 
@@ -22,23 +23,23 @@ namespace TqrLabKit.SmartCard.Desfire.Extensions
             var resData = BitConverter.ToString(response.GetData() ?? Array.Empty<byte>());
             var ins = BitConverter.ToString(new[] { instruction });
             var requestData = hasData ? BitConverter.ToString(data) : string.Empty;
-            Console.WriteLine($"Req Instruction: {ins}, Req Data: {requestData}, SW: {sw}, Response: {(!string.IsNullOrEmpty(resData) ? resData : "<empty>")}");
+            Console.WriteLine(
+                $"Req Instruction: {ins}, Req Data: {requestData}, SW: {sw}, Response: {(!string.IsNullOrEmpty(resData) ? resData : "<empty>")}");
             return response;
         }
 
-        public static byte[] DfTransmitChunks(this IsoReader isoReader, byte instruction, byte[] data)
+        public static List<byte[]> DfTransmitChunks(this IsoReader isoReader, byte instruction, byte[] data)
         {
-            var fullResponse = Array.Empty<byte>();
+            var listResponse = new List<byte[]>();
             var response = isoReader.DfTransmit(instruction, data);
-            fullResponse = fullResponse.Concat(response.GetData() ?? Array.Empty<byte>()).ToArray();
-
+            listResponse.Add(response.GetData() ?? Array.Empty<byte>());
             while (response.SW2 == DfConstants.Sw.Sw2AdditionalFrame)
             {
                 response = isoReader.DfTransmit(DfConstants.Cmd.AdditionalFrame, Array.Empty<byte>());
-                fullResponse = fullResponse.Concat(response.GetData() ?? Array.Empty<byte>()).ToArray();
+                listResponse.Add(response.GetData() ?? Array.Empty<byte>());
             }
 
-            return fullResponse;
+            return listResponse;
         }
     }
 }

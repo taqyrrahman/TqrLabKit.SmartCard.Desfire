@@ -2,12 +2,13 @@
 using System.Data.HashFunction.CRC;
 using PCSC;
 using PCSC.Iso7816;
+using TqrLabKit.SmartCard.Desfire.Extensions;
 
 namespace TqrLabKit.SmartCard.Desfire.Commands
 {
     public partial class DfCommands
     {
-        private IsoReader IsoReader { get; }
+        public IsoReader IsoReader { get; }
 
         private readonly ICRC _crc16Factory = CRCFactory.Instance.Create(new CRCConfig
         {
@@ -34,6 +35,12 @@ namespace TqrLabKit.SmartCard.Desfire.Commands
 
             var isoReader = new IsoReader(context, readers[readerIndex], SCardShareMode.Exclusive, SCardProtocol.Any);
             IsoReader = isoReader;
+        }
+
+        public Response SendCustomCommand(byte command, byte[] data)
+        {
+            var response = IsoReader.DfTransmit(command, data);
+            return response;
         }
     }
 }
