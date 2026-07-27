@@ -1,4 +1,6 @@
-﻿using System.Data.HashFunction.CRC;
+﻿using System;
+using System.Data.HashFunction.CRC;
+using PCSC;
 using PCSC.Iso7816;
 
 namespace TqrLabKit.SmartCard.Desfire.Commands
@@ -16,6 +18,21 @@ namespace TqrLabKit.SmartCard.Desfire.Commands
 
         public DfCommands(IsoReader isoReader)
         {
+            IsoReader = isoReader;
+        }
+
+        public DfCommands(int readerIndex = 0)
+        {
+            var contextFactory = ContextFactory.Instance;
+            var context = contextFactory.Establish(SCardScope.System);
+
+            var readers = context.GetReaders();
+            if (readers is null || readers.Length == 0)
+            {
+                throw new Exception("No PC/SC reader found.");
+            }
+
+            var isoReader = new IsoReader(context, readers[readerIndex], SCardShareMode.Exclusive, SCardProtocol.Any);
             IsoReader = isoReader;
         }
     }

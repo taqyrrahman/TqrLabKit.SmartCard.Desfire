@@ -5,6 +5,7 @@
         public const byte GetKeySettings = 0x45;
         public const byte SelectApplication = 0x5A;
         public const byte GetVersion = 0x60;
+        public const byte GetStorageSizeLeft = 0x6E;
         public const byte AdditionalFrame = 0xAF;
         public const byte ChangeKey = 0xC4;
 
